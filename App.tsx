@@ -6,6 +6,7 @@
  */
 
 import React from 'react';
+import Purchases from 'react-native-purchases';
 import type {PropsWithChildren} from 'react';
 import {
   SafeAreaView,
@@ -58,6 +59,11 @@ function Section({children, title}: SectionProps): React.JSX.Element {
 function App(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
 
+  Purchases.setLogHandler((level, message) => {
+      console.log(level, ':', message);
+  });
+
+  Purchases.configure({apiKey: '123456', appUserID: '123456'});
   const backgroundStyle = {
     backgroundColor: isDarkMode ? Colors.darker : Colors.lighter,
   };
